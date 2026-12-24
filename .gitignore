@@ -1,0 +1,8 @@
+*.o
+*.elf
+*.iso
+logQ.txt
+serial.log
+all_code.txt
+iso/boot/kernel.elf
+iso/boot/grub/stage2_eltorito
