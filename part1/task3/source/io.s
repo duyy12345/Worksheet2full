@@ -14,5 +14,6 @@ outb:
 ; stack: [esp + 4] I/O port address
 inb:
     mov dx, [esp + 4]
+    xor eax, eax
     in  al, dx
     ret

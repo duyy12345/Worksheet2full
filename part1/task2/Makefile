@@ -32,7 +32,7 @@ $(STAGE2):
 	@test -f /opt/os/stage2_eltorito || (echo "ERROR: /opt/os/stage2_eltorito not found (try: make run BOOT=direct)"; exit 1)
 	cp /opt/os/stage2_eltorito $(STAGE2)
 
-os.iso: kernel.elf $(STAGE2)
+os.iso: kernel.elf $(STAGE2) iso/boot/grub/menu.lst
 	cp kernel.elf iso/boot/kernel.elf
 	genisoimage -R \
 		-b boot/grub/stage2_eltorito \
@@ -52,11 +52,13 @@ os.iso: kernel.elf $(STAGE2)
 	$(AS) $(ASFLAGS) $< -o $@
 
 run: $(IMAGE)
-	@timeout 3 qemu-system-i386 -nographic $(QEMU_BOOT) -m 32 -d cpu -D logQ.txt || true
+	@rm -f /tmp/logQ.txt
+	@timeout -k 1 5 qemu-system-i386 -nographic $(QEMU_BOOT) -m 32 -d cpu -D /tmp/logQ.txt </dev/null || true
+	@echo ""
 	@echo "--- checking logQ.txt for EAX=00006000 ---"
-	@grep -i -m 3 "EAX=00006000" logQ.txt || echo "NOT FOUND"
+	@grep -i -m 3 "EAX=00006000" /tmp/logQ.txt || echo "NOT FOUND"
 
 clean:
-	rm -f $(OBJECTS) kernel.elf os.iso iso/boot/kernel.elf logQ.txt
+	rm -f $(OBJECTS) kernel.elf os.iso iso/boot/kernel.elf logQ.txt /tmp/logQ.txt
 
 .PHONY: all run clean

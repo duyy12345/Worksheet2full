@@ -90,7 +90,7 @@ void keyboard_handle_scan_code(u8int scan_code) {
 }
 
 int keyboard_chars_available(void) {
-    return buffer_head != buffer_tail;
+    return (int)((buffer_head - buffer_tail + INPUT_BUFFER_SIZE) % INPUT_BUFFER_SIZE);
 }
 
 int getc_nowait(void) {
@@ -103,12 +103,16 @@ int getc_nowait(void) {
 }
 
 int getc(void) {
-    int c;
-    while ((c = getc_nowait()) < 0) {
-        /* sti; hlt runs back-to-back so a key interrupt cannot slip between check and sleep */
+    for (;;) {
+        __asm__ volatile ("cli");
+        int c = getc_nowait();
+        if (c >= 0) {
+            __asm__ volatile ("sti");
+            return c;
+        }
+        /* Interrupts are disabled here, so sti; hlt is atomic and cannot miss a key */
         __asm__ volatile ("sti; hlt");
     }
-    return c;
 }
 
 int readline(char *buf, u32int size) {

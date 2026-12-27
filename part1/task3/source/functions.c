@@ -4,6 +4,10 @@ int sum_of_three(int a, int b, int c) {
     return a + b + c;
 }
 
+int sum_of_four(int a, int b, int c, int d){
+    return a + b + c + d;
+}
+
 int factorial(int n) {
     int result = 1;
     for (int i = 2; i <= n; i++) {

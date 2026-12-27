@@ -3,7 +3,7 @@
 
 static void delay(void) {
     /* Simple busy-wait loop so scrolling is visible in QEMU */
-    for (volatile u32int i = 0; i < 12000000; i++) {
+    for (volatile u32int i = 0; i < 3000000; i++) {
     }
 }
 
@@ -76,6 +76,8 @@ int kmain(void) {
     fb_write_dec(factorial(5));
     fb_write_at(5, 11, "gcd(48, 18)           = ");
     fb_write_dec(gcd(48, 18));
+    fb_write_at(5, 12, "sum_of_four(1,2,3,4) =");
+    fb_write_dec(sum_of_four(1, 2, 3, 4));
 
     /* 2D positioning with fb_move and fb_write_at */
     fb_set_color(FB_LIGHT_GREY, FB_BLACK);

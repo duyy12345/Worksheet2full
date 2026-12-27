@@ -42,7 +42,7 @@ $(STAGE2):
 	@test -f /opt/os/stage2_eltorito || (echo "ERROR: /opt/os/stage2_eltorito not found (try: make run BOOT=direct)"; exit 1)
 	cp /opt/os/stage2_eltorito $(STAGE2)
 
-os.iso: kernel.elf $(STAGE2)
+os.iso: kernel.elf $(STAGE2) iso/boot/grub/menu.lst
 	cp kernel.elf iso/boot/kernel.elf
 	genisoimage -R \
 		-b boot/grub/stage2_eltorito \
