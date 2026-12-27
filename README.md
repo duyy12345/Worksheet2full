@@ -306,4 +306,3 @@ Unknown commands print `Unknown command: <name>` and direct the user to `help`.
 - **Valid telnet port (`45454`):** Fixes the `75454` typo in the worksheet PDF (above maximum TCP port `65535`).
 - **Modern Ubuntu GCC/LD flags:** Uses `-fno-pie -fno-pic -fcf-protection=none -fno-asynchronous-unwind-tables` and `-z noexecstack`.
 - **Reliable headless `Makefile` runs:** Adds `iso/boot/grub/menu.lst` as a dependency of `os.iso`, uses `timeout -k 1 5`, detaches `stdin` (`</dev/null`), and writes CPU logs to `/tmp/logQ.txt` to avoid slow writes over WSL `/mnt/d/`.# Worksheet2full
-# Worksheet2full
